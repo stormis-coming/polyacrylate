@@ -8,7 +8,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title> pls drink water V3</title>
+<title>water baby</title>
 
 <style>
 
@@ -22,39 +22,49 @@ body {
 
     margin: 0;
 
+    padding: 25px 15px;
+
     min-height: 100vh;
 
-    background: linear-gradient(135deg, #e0edff, #f5e4ff);
+    background: linear-gradient(135deg,#e0edff,#f5e4ff);
 
     font-family: -apple-system, sans-serif;
 
-    color: #7774a8;
+    color: #746b99;
 
-    display: grid;
+}
 
-    place-items: center;
+h1 {
 
-    padding: 24px;
+    text-align: center;
+
+    letter-spacing: 2px;
+
+}
+
+.subtitle {
+
+    text-align: center;
 
 }
 
 .card {
 
-    width: 100%;
-
     max-width: 420px;
 
-    background: #ffffff88;
-
-    border: 2px solid white;
-
-    border-radius: 35px;
+    margin: 20px auto;
 
     padding: 25px;
 
+    background: #ffffffbb;
+
+    border: 2px solid white;
+
+    border-radius: 30px;
+
     text-align: center;
 
-    box-shadow: 0 15px 40px #9999cc33;
+    box-shadow: 0 10px 30px #9d92c424;
 
 }
 
@@ -64,43 +74,37 @@ body {
 
 }
 
-h1 {
-
-    font-size: 26px;
-
-    letter-spacing: 2px;
-
-}
-
 input, select, button {
 
     font: inherit;
 
     border: none;
 
-    border-radius: 18px;
+    border-radius: 15px;
 
-    padding: 14px;
+    padding: 13px;
 
-    margin: 6px 0;
+    margin: 5px 0;
 
 }
 
 input, select {
 
-    width: 100%;
-
     background: white;
 
-    color: #7774a8;
+    width: 100%;
 
-    text-align: center;
+    color: #746b99;
 
 }
 
 button {
 
     cursor: pointer;
+
+    background: #e9dff8;
+
+    color: #746b99;
 
 }
 
@@ -112,11 +116,11 @@ button:active {
 
 .main {
 
-    width: 100%;
-
-    background: linear-gradient(90deg, #9cb9e9, #bea5e2);
+    background: linear-gradient(90deg,#8daee1,#b49ad9);
 
     color: white;
+
+    width: 100%;
 
     font-weight: bold;
 
@@ -125,8 +129,6 @@ button:active {
 .small {
 
     background: transparent;
-
-    color: #7774a8;
 
     font-size: 13px;
 
@@ -146,9 +148,9 @@ button:active {
 
 .color {
 
-    width: 45px;
+    width: 43px;
 
-    height: 45px;
+    height: 43px;
 
     border-radius: 50%;
 
@@ -158,7 +160,7 @@ button:active {
 
 .selected {
 
-    outline: 3px solid #9990bd;
+    outline: 3px solid #a99ac8;
 
     outline-offset: 3px;
 
@@ -176,31 +178,43 @@ button:active {
 
                 0 8px 20px #9999cc44;
 
-    transition: width 0.8s, height 0.8s;
+    transition: width 0.7s, height 0.7s;
 
 }
 
 #preview {
 
-    width: 100px;
+    width: 110px;
 
-    height: 100px;
+    height: 110px;
 
-    margin: 30px auto;
+    margin: 25px auto;
 
-    font-size: 24px;
+    font-size: 25px;
+
+}
+
+.scene {
+
+    background: linear-gradient(#e4eeff,#f1e7ff);
+
+    border-radius: 25px;
+
+    padding: 20px;
+
+    position: relative;
 
 }
 
 .jar {
 
+    width: 200px;
+
+    height: 230px;
+
+    margin: auto;
+
     position: relative;
-
-    width: 210px;
-
-    height: 250px;
-
-    margin: 30px auto;
 
     border: 4px solid white;
 
@@ -210,7 +224,7 @@ button:active {
 
     overflow: hidden;
 
-    box-shadow: 0 12px 25px #9cadd533;
+    box-shadow: 0 8px 20px #9cadd533;
 
 }
 
@@ -224,17 +238,23 @@ button:active {
 
     height: 45%;
 
-    background: linear-gradient(#b9e6f688, #a8c8ef99);
+    background: linear-gradient(#b9e6f688,#a8c8ef99);
 
     border-radius: 40% 40% 0 0 / 8% 8% 0 0;
 
     animation: wave 4s ease-in-out infinite;
 
+    transition: height 0.5s;
+
 }
 
 @keyframes wave {
 
-    50% { transform: translateY(5px); }
+    50% {
+
+        transform: translateY(5px);
+
+    }
 
 }
 
@@ -246,13 +266,43 @@ button:active {
 
     left: 50%;
 
-    transform: translateX(-50%);
+    translate: -50% 0;
 
     width: 45px;
 
     height: 45px;
 
     z-index: 2;
+
+    cursor: pointer;
+
+}
+
+.bounce {
+
+    animation: bounce 0.7s ease;
+
+}
+
+@keyframes bounce {
+
+    0%, 100% {
+
+        transform: scale(1);
+
+    }
+
+    40% {
+
+        transform: translateY(-8px) scale(1.18);
+
+    }
+
+    75% {
+
+        transform: scale(0.95);
+
+    }
 
 }
 
@@ -284,7 +334,7 @@ button:active {
 
     to {
 
-        transform: translateY(200px);
+        transform: translateY(180px);
 
         opacity: 0;
 
@@ -306,11 +356,11 @@ button:active {
 
     flex: 1;
 
-    background: #ffffff99;
+    background: #f3eefb;
 
     border-radius: 18px;
 
-    padding: 15px 8px;
+    padding: 15px 5px;
 
     font-size: 13px;
 
@@ -328,9 +378,9 @@ button:active {
 
 .progress {
 
-    height: 12px;
+    height: 10px;
 
-    background: white;
+    background: #e9e3f5;
 
     border-radius: 20px;
 
@@ -344,31 +394,141 @@ button:active {
 
     height: 100%;
 
-    width: 0%;
+    width: 0;
 
-    background: linear-gradient(90deg, #a6d8ef, #c8a8e9);
+    background: linear-gradient(90deg,#a6d8ef,#c8a8e9);
 
-    transition: width 0.8s;
-
-}
-
-#status {
-
-    font-size: 12px;
+    transition: width 0.7s;
 
 }
 
 #message {
 
+    min-height: 25px;
+
     font-size: 14px;
 
 }
 
-#error {
+#status, .note {
 
-    color: #b76c91;
+    font-size: 12px;
 
-    font-size: 13px;
+    line-height: 1.6;
+
+}
+
+.chatbox {
+
+    height: 260px;
+
+    overflow-y: auto;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 12px;
+
+    text-align: left;
+
+    padding: 12px 0;
+
+}
+
+.bubble {
+
+    max-width: 85%;
+
+    padding: 12px;
+
+    border-radius: 17px;
+
+    font-size: 14px;
+
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+
+    white-space: pre-wrap;
+
+}
+
+.pet-chat {
+
+    background: #f0eafb;
+
+    align-self: flex-start;
+
+    border-bottom-left-radius: 3px;
+
+}
+
+.user-chat {
+
+    background: #d8cbed;
+
+    align-self: flex-end;
+
+    border-bottom-right-radius: 3px;
+
+}
+
+.chat-input {
+
+    display: flex;
+
+    gap: 8px;
+
+}
+
+.chat-input input {
+
+    flex: 1;
+
+    min-width: 0;
+
+}
+
+.chat-input button {
+
+    background: #9e8dc9;
+
+    color: white;
+
+    flex-shrink: 0;
+
+}
+
+.quick button {
+
+    font-size: 12px;
+
+    padding: 8px 12px;
+
+}
+
+@media (min-width: 800px) {
+
+    #game {
+
+        display: flex;
+
+        align-items: flex-start;
+
+        justify-content: center;
+
+        gap: 20px;
+
+    }
+
+    #game .card {
+
+        width: 400px;
+
+        margin: 10px 0;
+
+    }
 
 }
 
@@ -378,135 +538,156 @@ button:active {
 
 <body>
 
+<h1>✧ water baby ✧</h1>
+
+<p class="subtitle">早安午安晚安 咕嚕咕嚕 </p>
+
 <!-- 領養畫面 -->
 
 <div class="card" id="adoption">
 
-    <h1>✧ Crystal Baby ✧</h1>
-
-    <p>領養你的專屬水晶寶寶</p>
+    <h2>領養你的水晶寶寶</h2>
 
     <div class="crystal" id="preview">•ᴗ•</div>
 
-    <p>選擇他的顏色</p>
+    <p>請選擇自己喜歡的顏色</p>
 
     <div class="colors">
 
         <button class="color"
 
-            style="background:#efb5ce"
-
             aria-label="粉色"
 
-            onclick="choose('pink', this)">
+            style="background:#efb5ce"
+
+            onclick="choose('pink',this)">
 
         </button>
 
         <button class="color selected"
 
-            style="background:#c6b5ed"
-
             aria-label="紫色"
 
-            onclick="choose('purple', this)">
+            style="background:#c6b5ed"
+
+            onclick="choose('purple',this)">
 
         </button>
 
         <button class="color"
-
-            style="background:#add6f1"
 
             aria-label="藍色"
 
-            onclick="choose('blue', this)">
+            style="background:#add6f1"
+
+            onclick="choose('blue',this)">
 
         </button>
 
         <button class="color"
 
-            style="background:#b8e2c9"
-
             aria-label="綠色"
 
-            onclick="choose('green', this)">
+            style="background:#b8e2c9"
+
+            onclick="choose('green',this)">
 
         </button>
 
     </div>
 
-    <p>幫你的水晶寶寶取名字吧！</p>
-
     <input id="nameInput"
 
-        placeholder="輸入你喜歡的名字"
+        placeholder="幫寶寶取一個名字吧！"
 
         maxlength="20">
 
-    <p id="error"></p>
-
     <button class="main" onclick="adopt()">
 
-         開始領養
+        開始領養
 
     </button>
+
+    <p id="error"></p>
 
 </div>
 
-<!-- 遊戲畫面 -->
+<!-- 正式遊戲 -->
 
-<div class="card" id="game" hidden>
+<div id="game" hidden>
 
-    <h1>✧ Crystal Baby ✧</h1>
+    <div class="card">
 
-    <p>早安午安晚安咕嚕咕嚕你喝水了嗎 </p>
+        <h2 id="petName"></h2>
 
-    <div class="jar" id="jar">
+        <button class="small" onclick="renamePet()">
 
-        <div class="water"></div>
+            ✎ 修改名字
 
-        <div class="crystal" id="baby">•ᴗ•</div>
+        </button>
 
-    </div>
+        <p id="stage">水晶餃</p>
 
-    <h2 id="petName"></h2>
+        <div class="scene">
 
-    <button class="small" onclick="renamePet()">
+            <div class="jar" id="jar">
 
-        ✎ 修改名字
+                <div class="water" id="water"></div>
 
-    </button>
+                <button class="crystal" id="baby"
 
-    <p id="stage">水晶餃</p>
+                    aria-label="摸摸寶寶"
 
+                    onclick="petBaby()">
+
+                    <span id="face">•ᴗ•</span>
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <p class="note">
+
+            不要忘記記錄今天喝的水喔！
     <p id="message"></p>
 
-    <div class="stats">
+<div class="stats">
 
-        <div class="stat">
+    <div class="stat">
 
-            今日喝水
+        今日喝水
 
-            <strong><span id="total">0</span> mL</strong>
-
-        </div>
-
-        <div class="stat">
-
-            成長天數
-
-            <strong><span id="days">0</span> 天</strong>
-
-        </div>
+        <strong><span id="total">0</span> mL</strong>
 
     </div>
 
-    <small>水晶寶寶成長進度</small>
+    <div class="stat">
 
-    <div class="progress">
+        成長天數
 
-        <div id="bar"></div>
+        <strong><span id="days">0</span> 天</strong>
 
     </div>
+
+</div>
+
+<div class="progress-label">
+
+    <span>成長進度</span>
+
+    <span id="percent">0%</span>
+
+</div>
+
+<div class="progress" role="progressbar">
+
+    <div id="bar"></div>
+
+</div>
+
+<div class="water-controls">
 
     <select id="amount">
 
@@ -522,19 +703,87 @@ button:active {
 
     </select>
 
-    <button class="main" onclick="drink()">
+    <button class="primary" id="drink" onclick="drink()">
 
-        💧 我喝水了！
+    💧 我喝水了！
 
-    </button>
+</button>
 
-    <p id="status"></p>
+</div>
 
-    <button class="small" onclick="resetGame()">
+        </p>
 
-        ↻ 重新領養
+        <button onclick="petBaby()"> 摸他</button>
 
-    </button>
+        <button onclick="sleepBaby()">☾ 休息</button>
+
+        <p id="status"></p>
+
+        <button class="small" onclick="resetGame()">
+
+            ↻ 重新領養
+
+        </button>
+
+    </div>
+
+    <!-- 聊天畫面 -->
+
+    <div class="card">
+
+        <h2>跟 <span id="chatName"></span> 聊天</h2>
+
+        <p class="note">嗨早安</p>
+
+        <div class="chatbox" id="chatbox"></div>
+
+        <div class="quick">
+
+            <button onclick="sendChat('嗨嗨！')">
+
+                嗨嗨！
+
+            </button>
+
+            <button onclick="sendChat('今天好累喔')">
+
+                今天好累喔
+
+            </button>
+
+            <button onclick="sendChat('講個土味情話')">
+
+                講個土味情話
+
+            </button>
+
+            <button onclick="sendChat('晚安')">
+
+                晚安
+
+            </button>
+
+        </div>
+
+        <form class="chat-input" id="chatForm">
+
+            <input id="chatInput"
+
+                maxlength="300"
+
+                placeholder="跟我說話…">
+
+            <button type="submit">送出</button>
+
+        </form>
+
+        <button class="small" onclick="clearChat()">
+
+            清除聊天紀錄
+
+        </button>
+
+    </div>
 
 </div>
 
@@ -544,17 +793,21 @@ const KEY = "crystalBabyV3";
 
 const colors = {
 
-    pink: ["#ffe2ee", "#efb5ce", "#d48eae"],
+    pink: ["#ffe2ee","#efb5ce","#d48eae"],
 
-    purple: ["#ead5ff", "#bcb7ef", "#9696d7"],
+    purple: ["#ead5ff","#bcb7ef","#9696d7"],
 
-    blue: ["#d9f4ff", "#add6f1", "#7baed7"],
+    blue: ["#d9f4ff","#add6f1","#7baed7"],
 
-    green: ["#e0ffea", "#b8e2c9", "#80b99b"]
+    green: ["#e0ffea","#b8e2c9","#80b99b"]
 
 };
 
 let selected = "purple";
+
+let faceTimer;
+
+let waterTimer;
 
 function el(id) {
 
@@ -580,7 +833,9 @@ function newGame() {
 
         days: [],
 
-        date: today()
+        date: today(),
+
+        chat: []
 
     };
 
@@ -596,17 +851,29 @@ try {
 
         typeof saved.name === "string" &&
 
-        Array.isArray(saved.days) &&
+        Array.isArray(saved.days)) {
 
-        Number.isFinite(saved.total)) {
+        data = {...newGame(), ...saved};
 
-        data = saved;
+        if (!Array.isArray(data.chat)) {
+
+            data.chat = [];
+
+        }
+
+        if (!Number.isFinite(data.total)) {
+
+            data.total = 0;
+
+        }
+
+        data.days = [...new Set(data.days)];
 
     }
 
 } catch (error) {}
 
-function paint(element, color) {
+function paint(element,color) {
 
     const c = colors[color] || colors.purple;
 
@@ -620,7 +887,7 @@ function paint(element, color) {
 
 }
 
-function choose(color, button) {
+function choose(color,button) {
 
     selected = color;
 
@@ -632,7 +899,7 @@ function choose(color, button) {
 
     button.classList.add("selected");
 
-    paint(el("preview"), color);
+    paint(el("preview"),color);
 
 }
 
@@ -640,25 +907,25 @@ function save() {
 
     try {
 
-        localStorage.setItem(KEY, JSON.stringify(data));
+        localStorage.setItem(KEY,JSON.stringify(data));
 
         el("status").textContent = " 已自動存檔";
 
     } catch (error) {
 
-        el("status").textContent = "目前無法自動存檔";
+        el("status").textContent = "無法自動存檔";
 
     }
 
 }
- 
+
 function adopt() {
 
     const name = el("nameInput").value.trim();
 
     if (!name) {
 
-        el("error").textContent = "請先輸入寶寶的名字！";
+        el("error").textContent = "請先幫我取名字！";
 
         return;
 
@@ -666,13 +933,13 @@ function adopt() {
 
     data = newGame();
 
-    data.name = name.slice(0, 20);
+    data.name = name.slice(0,20);
 
     data.color = selected;
 
-    save();
-
     showGame();
+
+    save();
 
 }
 
@@ -682,13 +949,31 @@ function showGame() {
 
     el("game").hidden = false;
 
-    paint(el("baby"), data.color);
+    paint(el("baby"),data.color);
 
     el("message").textContent =
 
-        "你好！我是" + data.name + " ";
+        "你好！我是" + data.name ;
+
+    if (data.chat.length === 0) {
+
+        data.chat.push({
+
+            who: "pet",
+
+            text: "哈囉！我是" + data.name +
+
+                  "，今天過得怎麼樣？"
+
+        });
+
+    }
 
     update();
+
+    renderChat();
+
+    save();
 
 }
 
@@ -704,15 +989,17 @@ function update() {
 
     }
 
-    const growth = Math.min(data.days.length, 10);
+    const growth = Math.min(data.days.length,10);
 
-    const size = 45 + growth * 13;
+    const size = 45 + growth * 12;
 
     el("baby").style.width = size + "px";
 
     el("baby").style.height = size + "px";
 
     el("petName").textContent = data.name;
+
+    el("chatName").textContent = data.name;
 
     el("total").textContent = data.total;
 
@@ -722,13 +1009,33 @@ function update() {
 
     el("stage").textContent =
 
-        growth >= 10 ? "超級水晶寶寶 " :
+        growth >= 10 ? "超級水晶寶寶！！！" :
 
         growth >= 7 ? "強大水晶寶寶" :
 
         growth >= 4 ? "成長中的水晶寶寶" :
 
         "水晶餃";
+
+}
+
+function react(face) {
+
+    clearTimeout(faceTimer);
+
+    el("face").textContent = face;
+
+    el("baby").classList.remove("bounce");
+
+    void el("baby").offsetWidth;
+
+    el("baby").classList.add("bounce");
+
+    faceTimer = setTimeout(() => {
+
+        el("face").textContent = "•ᴗ•";
+
+    },1200);
 
 }
 
@@ -746,7 +1053,19 @@ function drink() {
 
     el("jar").appendChild(drop);
 
-    setTimeout(() => drop.remove(), 800);
+    setTimeout(() => drop.remove(),800);
+
+    clearTimeout(waterTimer);
+
+    el("water").style.height = "65%";
+
+    waterTimer = setTimeout(() => {
+
+        el("water").style.height = "45%";
+
+    },1200);
+
+    react("ᵔᴗᵔ");
 
     if (!data.days.includes(today())) {
 
@@ -754,13 +1073,13 @@ function drink() {
 
         el("message").textContent =
 
-            data.name + " 今天又長大了！歐耶";
+            data.name + " 今天又長大了！";
 
     } else {
 
         el("message").textContent =
 
-            "紀錄完成！照自己的需要喝水喔。";
+            "咕嚕咕嚕 吸水完成哼哼";
 
     }
 
@@ -770,17 +1089,39 @@ function drink() {
 
 }
 
+function petBaby() {
+
+    react("ᵔᵕᵔ");
+
+    el("message").textContent =
+
+        "（摸摸";
+
+}
+
+function sleepBaby() {
+
+    react("•ᴗ•");
+
+    el("message").textContent =
+
+        "呼嚕呼嚕～休息一下。";
+
+}
+
 function renamePet() {
 
-    const name = prompt("輸入寶寶的新名字", data.name);
+    const name = prompt(
+
+        "輸入水晶寶寶的新名字",
+
+        data.name
+
+    );
 
     if (name && name.trim()) {
 
-        data.name = name.trim().slice(0, 20);
-
-        el("message").textContent =
-
-            "我的新名字是" + data.name + " ";
+        data.name = name.trim().slice(0,20);
 
         update();
 
@@ -790,13 +1131,175 @@ function renamePet() {
 
 }
 
-function resetGame() {
+/* 聊天功能 */
 
-    if (!confirm("愛會消失對嗎....")) {
+function getReply(text) {
 
-        return;
+    if (/哈囉|哈嘍|嗨|你好|hello/i.test(text)) {
+
+        return "嗨嗨！";
 
     }
+
+    if (/累|難過|傷心|哭|壓力|不開心/.test(text)) {
+
+        return "辛苦啦，今天好好休息一下吧。";
+
+    }
+
+    if (/喜歡|愛你|可愛/.test(text)) {
+
+        return "你也是！";
+
+    }
+
+    if (/晚安|睡覺/.test(text)) {
+
+        return "那你趕快去睡 不要爆肝哼哼";
+
+    }
+
+    if (/早安/.test(text)) {
+
+        return "早安！估摸寧今天也要開開心心！";
+
+    }
+
+    if (/土味情話/.test(text)) {
+
+        return "你喜歡喝水嗎？那你已經喜歡上 70% 的我了。";
+
+    }
+
+    if (/名字/.test(text)) {
+
+        return "我的名字是" + data.name + "！";
+
+    }
+
+    if (/考試|功課|作業|讀書/.test(text)) {
+
+        return "讀書加油 也記得讓自己休息一下哼哼";
+
+    }
+
+    if (/喝水|口渴/.test(text)) {
+
+        return "按照自己的需求喝水就好喔喔";
+
+    }
+
+    if (/謝謝/.test(text)) {
+
+        return "不客氣！";
+
+    }
+
+    const replies = [
+
+        "哇阿你來了",
+
+        "你今天過得怎麼樣？",
+
+        "我正在嚴肅學習如何社交",
+
+        "歐耶收到你的訊息啦！"
+
+    ];
+
+    return replies[
+
+        Math.floor(Math.random() * replies.length)
+
+    ];
+
+}
+
+function sendChat(text) {
+
+    const message = text.trim().slice(0,300);
+
+    if (!message) return;
+
+    data.chat.push({
+
+        who: "user",
+
+        text: message
+
+    });
+
+    data.chat.push({
+
+        who: "pet",
+
+        text: getReply(message)
+
+    });
+
+    data.chat = data.chat.slice(-80);
+
+    el("chatInput").value = "";
+
+    react("ᵔᴗᵔ");
+
+    renderChat();
+
+    save();
+
+}
+
+function renderChat() {
+
+    const box = el("chatbox");
+
+    box.replaceChildren();
+
+    data.chat.forEach(message => {
+
+        const bubble = document.createElement("div");
+
+        bubble.className =
+
+            message.who === "user"
+
+            ? "bubble user-chat"
+
+            : "bubble pet-chat";
+
+        bubble.textContent = message.text;
+
+        box.appendChild(bubble);
+
+    });
+
+    box.scrollTop = box.scrollHeight;
+
+}
+
+function clearChat() {
+
+    if (!confirm("天機不可洩漏～～")) return;
+
+    data.chat = [];
+
+    renderChat();
+
+    save();
+
+}
+
+el("chatForm").addEventListener("submit",event => {
+
+    event.preventDefault();
+
+    sendChat(el("chatInput").value);
+
+});
+
+function resetGame() {
+
+    if (!confirm("愛是會消失的嗎...💔💔")) return;
 
     data = newGame();
 
@@ -810,11 +1313,17 @@ function resetGame() {
 
     el("error").textContent = "";
 
-    choose("purple", document.querySelectorAll(".color")[1]);
+    choose(
+
+        "purple",
+
+        document.querySelectorAll(".color")[1]
+
+    );
 
 }
 
-paint(el("preview"), selected);
+paint(el("preview"),selected);
 
 if (data.name) {
 
@@ -826,7 +1335,7 @@ setInterval(() => {
 
     if (data.name) update();
 
-}, 60000);
+},60000);
 
 </script>
 
