@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hant">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title> pls drink water V3</title>
+
+<style>
+
+* {
+
+    box-sizing: border-box;
+
+}
+
+body {
+
+    margin: 0;
+
+    min-height: 100vh;
+
+    background: linear-gradient(135deg, #e0edff, #f5e4ff);
+
+    font-family: -apple-system, sans-serif;
+
+    color: #7774a8;
+
+    display: grid;
+
+    place-items: center;
+
+    padding: 24px;
+
+}
+
+.card {
+
+    width: 100%;
+
+    max-width: 420px;
+
+    background: #ffffff88;
+
+    border: 2px solid white;
+
+    border-radius: 35px;
+
+    padding: 25px;
+
+    text-align: center;
+
+    box-shadow: 0 15px 40px #9999cc33;
+
+}
+
+[hidden] {
+
+    display: none !important;
+
+}
+
+h1 {
+
+    font-size: 26px;
+
+    letter-spacing: 2px;
+
+}
+
+input, select, button {
+
+    font: inherit;
+
+    border: none;
+
+    border-radius: 18px;
+
+    padding: 14px;
+
+    margin: 6px 0;
+
+}
+
+input, select {
+
+    width: 100%;
+
+    background: white;
+
+    color: #7774a8;
+
+    text-align: center;
+
+}
+
+button {
+
+    cursor: pointer;
+
+}
+
+button:active {
+
+    transform: scale(0.96);
+
+}
+
+.main {
+
+    width: 100%;
+
+    background: linear-gradient(90deg, #9cb9e9, #bea5e2);
+
+    color: white;
+
+    font-weight: bold;
+
+}
+
+.small {
+
+    background: transparent;
+
+    color: #7774a8;
+
+    font-size: 13px;
+
+}
+
+.colors {
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 15px;
+
+    margin: 20px 0;
+
+}
+
+.color {
+
+    width: 45px;
+
+    height: 45px;
+
+    border-radius: 50%;
+
+    border: 3px solid white;
+
+}
+
+.selected {
+
+    outline: 3px solid #9990bd;
+
+    outline-offset: 3px;
+
+}
+
+.crystal {
+
+    border-radius: 50%;
+
+    display: grid;
+
+    place-items: center;
+
+    box-shadow: inset -5px -8px 15px #8888bb33,
+
+                0 8px 20px #9999cc44;
+
+    transition: width 0.8s, height 0.8s;
+
+}
+
+#preview {
+
+    width: 100px;
+
+    height: 100px;
+
+    margin: 30px auto;
+
+    font-size: 24px;
+
+}
+
+.jar {
+
+    position: relative;
+
+    width: 210px;
+
+    height: 250px;
+
+    margin: 30px auto;
+
+    border: 4px solid white;
+
+    border-radius: 25px 25px 45px 45px;
+
+    background: #ffffff55;
+
+    overflow: hidden;
+
+    box-shadow: 0 12px 25px #9cadd533;
+
+}
+
+.water {
+
+    position: absolute;
+
+    bottom: 0;
+
+    width: 100%;
+
+    height: 45%;
+
+    background: linear-gradient(#b9e6f688, #a8c8ef99);
+
+    border-radius: 40% 40% 0 0 / 8% 8% 0 0;
+
+    animation: wave 4s ease-in-out infinite;
+
+}
+
+@keyframes wave {
+
+    50% { transform: translateY(5px); }
+
+}
+
+#baby {
+
+    position: absolute;
+
+    bottom: 12px;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 45px;
+
+    height: 45px;
+
+    z-index: 2;
+
+}
+
+.drop {
+
+    position: absolute;
+
+    top: 0;
+
+    left: 45%;
+
+    font-size: 25px;
+
+    z-index: 3;
+
+    animation: fall 0.8s forwards;
+
+}
+
+@keyframes fall {
+
+    from {
+
+        transform: translateY(-20px);
+
+        opacity: 1;
+
+    }
+
+    to {
+
+        transform: translateY(200px);
+
+        opacity: 0;
+
+    }
+
+}
+
+.stats {
+
+    display: flex;
+
+    gap: 10px;
+
+    margin: 20px 0;
+
+}
+
+.stat {
+
+    flex: 1;
+
+    background: #ffffff99;
+
+    border-radius: 18px;
+
+    padding: 15px 8px;
+
+    font-size: 13px;
+
+}
+
+.stat strong {
+
+    display: block;
+
+    font-size: 23px;
+
+    margin-top: 8px;
+
+}
+
+.progress {
+
+    height: 12px;
+
+    background: white;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+
+    margin: 12px 0;
+
+}
+
+#bar {
+
+    height: 100%;
+
+    width: 0%;
+
+    background: linear-gradient(90deg, #a6d8ef, #c8a8e9);
+
+    transition: width 0.8s;
+
+}
+
+#status {
+
+    font-size: 12px;
+
+}
+
+#message {
+
+    font-size: 14px;
+
+}
+
+#error {
+
+    color: #b76c91;
+
+    font-size: 13px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- 領養畫面 -->
+
+<div class="card" id="adoption">
+
+    <h1>✧ Crystal Baby ✧</h1>
+
+    <p>領養你的專屬水晶寶寶</p>
+
+    <div class="crystal" id="preview">•ᴗ•</div>
+
+    <p>選擇他的顏色</p>
+
+    <div class="colors">
+
+        <button class="color"
+
+            style="background:#efb5ce"
+
+            aria-label="粉色"
+
+            onclick="choose('pink', this)">
+
+        </button>
+
+        <button class="color selected"
+
+            style="background:#c6b5ed"
+
+            aria-label="紫色"
+
+            onclick="choose('purple', this)">
+
+        </button>
+
+        <button class="color"
+
+            style="background:#add6f1"
+
+            aria-label="藍色"
+
+            onclick="choose('blue', this)">
+
+        </button>
+
+        <button class="color"
+
+            style="background:#b8e2c9"
+
+            aria-label="綠色"
+
+            onclick="choose('green', this)">
+
+        </button>
+
+    </div>
+
+    <p>幫你的水晶寶寶取名字吧！</p>
+
+    <input id="nameInput"
+
+        placeholder="輸入你喜歡的名字"
+
+        maxlength="20">
+
+    <p id="error"></p>
+
+    <button class="main" onclick="adopt()">
+
+         開始領養
+
+    </button>
+
+</div>
+
+<!-- 遊戲畫面 -->
+
+<div class="card" id="game" hidden>
+
+    <h1>✧ Crystal Baby ✧</h1>
+
+    <p>早安午安晚安咕嚕咕嚕你喝水了嗎 </p>
+
+    <div class="jar" id="jar">
+
+        <div class="water"></div>
+
+        <div class="crystal" id="baby">•ᴗ•</div>
+
+    </div>
+
+    <h2 id="petName"></h2>
+
+    <button class="small" onclick="renamePet()">
+
+        ✎ 修改名字
+
+    </button>
+
+    <p id="stage">水晶餃</p>
+
+    <p id="message"></p>
+
+    <div class="stats">
+
+        <div class="stat">
+
+            今日喝水
+
+            <strong><span id="total">0</span> mL</strong>
+
+        </div>
+
+        <div class="stat">
+
+            成長天數
+
+            <strong><span id="days">0</span> 天</strong>
+
+        </div>
+
+    </div>
+
+    <small>水晶寶寶成長進度</small>
+
+    <div class="progress">
+
+        <div id="bar"></div>
+
+    </div>
+
+    <select id="amount">
+
+        <option value="100">100 mL</option>
+
+        <option value="150">150 mL</option>
+
+        <option value="250" selected>250 mL</option>
+
+        <option value="350">350 mL</option>
+
+        <option value="500">500 mL</option>
+
+    </select>
+
+    <button class="main" onclick="drink()">
+
+        💧 我喝水了！
+
+    </button>
+
+    <p id="status"></p>
+
+    <button class="small" onclick="resetGame()">
+
+        ↻ 重新領養
+
+    </button>
+
+</div>
+
+<script>
+
+const KEY = "crystalBabyV3";
+
+const colors = {
+
+    pink: ["#ffe2ee", "#efb5ce", "#d48eae"],
+
+    purple: ["#ead5ff", "#bcb7ef", "#9696d7"],
+
+    blue: ["#d9f4ff", "#add6f1", "#7baed7"],
+
+    green: ["#e0ffea", "#b8e2c9", "#80b99b"]
+
+};
+
+let selected = "purple";
+
+function el(id) {
+
+    return document.getElementById(id);
+
+}
+
+function today() {
+
+    return new Date().toDateString();
+
+}
+
+function newGame() {
+
+    return {
+
+        name: "",
+
+        color: "purple",
+
+        total: 0,
+
+        days: [],
+
+        date: today()
+
+    };
+
+}
+
+let data = newGame();
+
+try {
+
+    const saved = JSON.parse(localStorage.getItem(KEY));
+
+    if (saved &&
+
+        typeof saved.name === "string" &&
+
+        Array.isArray(saved.days) &&
+
+        Number.isFinite(saved.total)) {
+
+        data = saved;
+
+    }
+
+} catch (error) {}
+
+function paint(element, color) {
+
+    const c = colors[color] || colors.purple;
+
+    element.style.background =
+
+        `radial-gradient(circle at 28% 22%,
+
+        white 0%, ${c[0]} 25%,
+
+        ${c[1]} 65%, ${c[2]} 100%)`;
+
+}
+
+function choose(color, button) {
+
+    selected = color;
+
+    document.querySelectorAll(".color").forEach(
+
+        b => b.classList.remove("selected")
+
+    );
+
+    button.classList.add("selected");
+
+    paint(el("preview"), color);
+
+}
+
+function save() {
+
+    try {
+
+        localStorage.setItem(KEY, JSON.stringify(data));
+
+        el("status").textContent = " 已自動存檔";
+
+    } catch (error) {
+
+        el("status").textContent = "目前無法自動存檔";
+
+    }
+
+}
+ 
+function adopt() {
+
+    const name = el("nameInput").value.trim();
+
+    if (!name) {
+
+        el("error").textContent = "請先輸入寶寶的名字！";
+
+        return;
+
+    }
+
+    data = newGame();
+
+    data.name = name.slice(0, 20);
+
+    data.color = selected;
+
+    save();
+
+    showGame();
+
+}
+
+function showGame() {
+
+    el("adoption").hidden = true;
+
+    el("game").hidden = false;
+
+    paint(el("baby"), data.color);
+
+    el("message").textContent =
+
+        "你好！我是" + data.name + " ";
+
+    update();
+
+}
+
+function update() {
+
+    if (data.date !== today()) {
+
+        data.date = today();
+
+        data.total = 0;
+
+        save();
+
+    }
+
+    const growth = Math.min(data.days.length, 10);
+
+    const size = 45 + growth * 13;
+
+    el("baby").style.width = size + "px";
+
+    el("baby").style.height = size + "px";
+
+    el("petName").textContent = data.name;
+
+    el("total").textContent = data.total;
+
+    el("days").textContent = data.days.length;
+
+    el("bar").style.width = growth * 10 + "%";
+
+    el("stage").textContent =
+
+        growth >= 10 ? "超級水晶寶寶 " :
+
+        growth >= 7 ? "強大水晶寶寶" :
+
+        growth >= 4 ? "成長中的水晶寶寶" :
+
+        "水晶餃";
+
+}
+
+function drink() {
+
+    update();
+
+    data.total += Number(el("amount").value);
+
+    const drop = document.createElement("div");
+
+    drop.className = "drop";
+
+    drop.textContent = "💧";
+
+    el("jar").appendChild(drop);
+
+    setTimeout(() => drop.remove(), 800);
+
+    if (!data.days.includes(today())) {
+
+        data.days.push(today());
+
+        el("message").textContent =
+
+            data.name + " 今天又長大了！歐耶";
+
+    } else {
+
+        el("message").textContent =
+
+            "紀錄完成！照自己的需要喝水喔。";
+
+    }
+
+    update();
+
+    save();
+
+}
+
+function renamePet() {
+
+    const name = prompt("輸入寶寶的新名字", data.name);
+
+    if (name && name.trim()) {
+
+        data.name = name.trim().slice(0, 20);
+
+        el("message").textContent =
+
+            "我的新名字是" + data.name + " ";
+
+        update();
+
+        save();
+
+    }
+
+}
+
+function resetGame() {
+
+    if (!confirm("愛會消失對嗎....")) {
+
+        return;
+
+    }
+
+    data = newGame();
+
+    save();
+
+    el("game").hidden = true;
+
+    el("adoption").hidden = false;
+
+    el("nameInput").value = "";
+
+    el("error").textContent = "";
+
+    choose("purple", document.querySelectorAll(".color")[1]);
+
+}
+
+paint(el("preview"), selected);
+
+if (data.name) {
+
+    showGame();
+
+}
+
+setInterval(() => {
+
+    if (data.name) update();
+
+}, 60000);
+
+</script>
+
+</body>
+
+</html>
+
